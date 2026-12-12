@@ -69,9 +69,10 @@ class GeminiBrain(private val context: Context) {
             put("contents", contents)
         }
 
-        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey"
+        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
         val req = Request.Builder()
             .url(url)
+            .addHeader("X-goog-api-key", apiKey)
             .post(payload.toString().toRequestBody("application/json".toMediaType()))
             .build()
 
